@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { useAuthStore } from '../store/index';
 import { userAPI } from '../api/client';
 import toast from 'react-hot-toast';
 
 const Profile = () => {
-  const { user } = useAuthStore();
   const [profile, setProfile] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({ name: '', profileImage: '' });

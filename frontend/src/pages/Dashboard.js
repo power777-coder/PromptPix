@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useGenerationStore, useAuthStore } from '../store/index';
-import { FiDownload, FiTrash2, FiHeart } from 'react-icons/fi';
+import { FiDownload, FiTrash2 } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 const Dashboard = () => {

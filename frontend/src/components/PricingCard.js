@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiStar, FiZap, FiTrendingUp } from 'react-icons/fi';
+import { FiStar, FiZap } from 'react-icons/fi';
 
 const PricingCard = ({ plan, price, credits, features, isPopular, onSelect }) => {
   return (

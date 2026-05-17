@@ -1,12 +1,10 @@
-import React, { useState } from 'react';
-import { useAuthStore, useSubscriptionStore } from '../store/index';
+import React from 'react';
+import { useSubscriptionStore } from '../store/index';
 import PricingCard from '../components/PricingCard';
 import toast from 'react-hot-toast';
 
 const Pricing = () => {
-  const { user } = useAuthStore();
-  const { checkoutPlan, isLoading } = useSubscriptionStore();
-  const [loading, setLoading] = useState(null);
+  const { checkoutPlan } = useSubscriptionStore();
 
   const plans = [
     {
@@ -54,7 +52,6 @@ const Pricing = () => {
       return;
     }
 
-    setLoading(plan);
     try {
       const response = await checkoutPlan(plan);
       if (response?.sessionId) {
@@ -63,8 +60,6 @@ const Pricing = () => {
       }
     } catch (error) {
       toast.error('Failed to initiate checkout');
-    } finally {
-      setLoading(null);
     }
   };
 

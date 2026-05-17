@@ -1,13 +1,11 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/index';
-import { FiLogOut, FiMenu, FiX } from 'react-icons/fi';
-import { useState } from 'react';
+import { FiLogOut } from 'react-icons/fi';
 
 const Navbar = () => {
   const { user, token, logout } = useAuthStore();
   const navigate = useNavigate();
-  const [isOpen, setIsOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
