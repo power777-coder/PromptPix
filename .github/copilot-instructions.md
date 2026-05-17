@@ -1,10 +1,10 @@
 # MERN Stack AI Image Generation Platform - PromptPix
 
-This workspace contains a complete MERN stack application for generating graphics with AI text prompts, featuring premium subscription management with Stripe integration.
+This workspace contains a complete MERN stack application for generating graphics with AI text prompts, featuring premium subscription management with Razorpay integration.
 
 ## Project Structure
 
-- **Backend**: Express.js server with MongoDB, JWT auth, Stripe integration, and AI API integrations
+- **Backend**: Express.js server with MongoDB, JWT auth, Razorpay integration, and AI API integrations
 - **Frontend**: React app with modern UI, state management (Zustand), and subscription management
 
 ## Getting Started
@@ -33,7 +33,7 @@ cp .env.example .env
 Edit `backend/.env` with:
 - MongoDB connection URI
 - JWT secret
-- Stripe API keys
+- Razorpay API keys
 - OpenAI API key
 - Frontend CORS origin
 
@@ -45,7 +45,6 @@ cp .env.example .env
 
 Edit `frontend/.env` with:
 - Backend API URL
-- Stripe publishable key
 
 ### 3. Start Development Servers
 
@@ -70,7 +69,7 @@ The app will be available at:
 ✅ AI image generation with multiple models
 ✅ Credit-based system
 ✅ Subscription tiers (Free/Pro/Enterprise)
-✅ Stripe payment integration
+✅ Razorpay payment integration
 ✅ Generation history and gallery
 ✅ User profile management
 ✅ Real-time credit tracking
@@ -85,7 +84,7 @@ The app will be available at:
 
 2. **API Keys**
    - Get OpenAI API key from https://platform.openai.com
-   - Get Stripe API keys from https://dashboard.stripe.com
+   - Get Razorpay API keys from https://dashboard.razorpay.com
    - Get Stable Diffusion API key (optional)
 
 3. **Frontend Build**
@@ -129,13 +128,13 @@ The app will be available at:
 - Email, name, password (hashed)
 - Subscription tier, credits
 - Generation limits
-- Stripe customer ID
+- Profile image
 
 ### Subscriptions
 - User reference
 - Tier, status, dates
 - Features and credit allocation
-- Stripe subscription ID
+- Monthly credits and renewal dates
 
 ### Generations
 - User reference

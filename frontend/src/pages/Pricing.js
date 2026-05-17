@@ -54,9 +54,9 @@ const Pricing = () => {
 
     try {
       const response = await checkoutPlan(plan);
-      if (response?.sessionId) {
-        // Redirect to Stripe checkout
-        window.location.href = `https://checkout.stripe.com/pay/${response.sessionId}`;
+      if (response?.orderId) {
+        // Redirect to payment gateway
+        window.location.href = `/checkout?orderId=${response.orderId}&plan=${plan}`;
       }
     } catch (error) {
       toast.error('Failed to initiate checkout');

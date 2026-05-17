@@ -53,29 +53,30 @@ OPENAI_API_KEY=sk-proj-xxx...
 
 ---
 
-## 3. Stripe (Payments) - FREE TEST MODE ✅
+## 3. Razorpay (Payments) - FREE TEST MODE ✅
 
-### Stripe Test Keys (No Card Required!)
-1. Go to https://dashboard.stripe.com/register
+### Razorpay Test Keys (No Card Required!)
+1. Go to https://dashboard.razorpay.com/register
 2. Sign up with email
-3. Go to "Developers" → "API Keys"
-4. You'll see Test and Live keys
-5. **Use ONLY TEST keys for development**
+3. Complete verification
+4. Go to "Settings" → "API Keys"
+5. You'll see Test and Live keys
+6. **Use ONLY TEST keys for development**
 
 **Test Keys (Safe to use):**
 ```env
-STRIPE_SECRET_KEY=sk_test_xxx...
-STRIPE_PUBLISHABLE_KEY=pk_test_xxx...
+RAZORPAY_KEY_ID=rzp_test_xxx...
+RAZORPAY_KEY_SECRET=xxx...
 ```
 
 **Test Credit Cards:**
 ```
-4242 4242 4242 4242    (Success)
-4000 0000 0000 0002    (Decline)
-4000 0025 0000 3155    (Require authentication)
+4111 1111 1111 1111    (Success)
+4444 4444 4444 4448    (Decline)
+5555 5555 5555 4444    (Visa)
 
-Expiry: Any future date
-CVC: Any 3 digits
+Expiry: Any future date (MM/YY)
+CVV: Any 3 digits
 ```
 
 **Never use Live keys with test data!**
@@ -185,9 +186,9 @@ JWT_SECRET=your_random_secret_key_12345abcde
 # JWT Expiration
 JWT_EXPIRE=7d
 
-# Stripe Test Keys (FREE - No real money)
-STRIPE_SECRET_KEY=replace_with_your_stripe_test_secret_key
-STRIPE_PUBLISHABLE_KEY=replace_with_your_stripe_test_publishable_key
+# Razorpay Test Keys (FREE - No real money)
+RAZORPAY_KEY_ID=replace_with_your_razorpay_test_key_id
+RAZORPAY_KEY_SECRET=replace_with_your_razorpay_test_key_secret
 
 # OpenAI (Free $5 credits)
 OPENAI_API_KEY=sk-proj-xxx_your_api_key_xxx
@@ -205,7 +206,6 @@ NODE_ENV=development
 **frontend/.env:**
 ```env
 REACT_APP_API_URL=http://localhost:5000/api
-REACT_APP_STRIPE_PUBLISHABLE_KEY=replace_with_your_stripe_test_publishable_key
 ```
 
 ---
@@ -232,13 +232,14 @@ REACT_APP_STRIPE_PUBLISHABLE_KEY=replace_with_your_stripe_test_publishable_key
 5. Copy key (save immediately, won't show again!)
 ```
 
-### 3. Stripe (3 minutes)
+### 3. Razorpay (3 minutes)
 ```
-1. Visit https://dashboard.stripe.com/register
+1. Visit https://dashboard.razorpay.com/register
 2. Sign up with email
-3. Go to Developers → API Keys
-4. Copy test keys (NOT live keys!)
-5. Add to .env file
+3. Complete email verification
+4. Go to Settings → API Keys
+5. Copy test keys (NOT live keys!)
+6. Add to .env file
 ```
 
 ### 4. Start Application

@@ -317,15 +317,6 @@ Authorization: Bearer <token>
 }
 ```
 
-### Stripe Webhook
-```http
-POST /subscriptions/webhook
-Content-Type: application/json
-Stripe-Signature: t=xxx,v1=xxx
-```
-
-**Note:** This endpoint is called by Stripe, not directly by the client.
-
 ---
 
 ## User Endpoints

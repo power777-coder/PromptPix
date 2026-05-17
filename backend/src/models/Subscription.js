@@ -29,10 +29,6 @@ const subscriptionSchema = new mongoose.Schema(
       type: Number,
       default: 0
     },
-    stripeSubscriptionId: {
-      type: String,
-      default: null
-    },
     startDate: {
       type: Date,
       default: Date.now

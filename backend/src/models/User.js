@@ -49,10 +49,6 @@ const userSchema = new mongoose.Schema(
       type: Date,
       default: Date.now
     },
-    stripeCustomerId: {
-      type: String,
-      default: null
-    },
     isEmailVerified: {
       type: Boolean,
       default: false
