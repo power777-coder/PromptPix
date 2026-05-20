@@ -13,6 +13,7 @@ import Profile from './pages/Profile';
 
 // Components
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 
 // Styles
@@ -55,6 +56,7 @@ function App() {
           }
         />
       </Routes>
+      <Footer />
     </Router>
   );
 }

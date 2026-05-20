@@ -55,8 +55,9 @@ const Pricing = () => {
     try {
       const response = await checkoutPlan(plan);
       if (response?.orderId) {
-        // Redirect to payment gateway
         window.location.href = `/checkout?orderId=${response.orderId}&plan=${plan}`;
+      } else {
+        toast.success('Plan selected. Proceed to payment.');
       }
     } catch (error) {
       toast.error('Failed to initiate checkout');
@@ -64,23 +65,14 @@ const Pricing = () => {
   };
 
   return (
-    <div style={{ minHeight: 'calc(100vh - 80px)', padding: '60px 20px' }}>
+    <div className="page-section" style={{ paddingTop: '60px' }}>
       <div className="container">
-        <h1 style={{ fontSize: '48px', textAlign: 'center', marginBottom: '20px' }}>
-          Simple, Transparent <span className="gradient-text">Pricing</span>
-        </h1>
-        <p
-          style={{
-            fontSize: '18px',
-            textAlign: 'center',
-            color: 'var(--text-secondary)',
-            marginBottom: '60px',
-            maxWidth: '600px',
-            margin: '0 auto 60px'
-          }}
-        >
-          Choose the perfect plan for your creative needs. Upgrade or downgrade anytime.
-        </p>
+        <div className="section-heading center">
+          <h1>Simple, transparent pricing for every creator.</h1>
+          <p className="text-muted">
+            Pick a plan that fits your workflow and scale when you need more power.
+          </p>
+        </div>
 
         <div className="grid grid-3" style={{ marginBottom: '60px' }}>
           {plans.map((plan) => (
@@ -96,38 +88,22 @@ const Pricing = () => {
           ))}
         </div>
 
-        {/* FAQ Section */}
-        <div style={{ maxWidth: '800px', margin: '0 auto', marginTop: '80px' }}>
-          <h2 style={{ fontSize: '32px', marginBottom: '40px', textAlign: 'center' }}>Frequently Asked Questions</h2>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div className="card">
-              <h3>Do you offer a free trial?</h3>
-              <p style={{ color: 'var(--text-secondary)', marginTop: '10px' }}>
-                Yes! Start with our free plan which includes 10 credits and 5 generations per day. No credit card required.
-              </p>
-            </div>
-
-            <div className="card">
-              <h3>Can I change my plan anytime?</h3>
-              <p style={{ color: 'var(--text-secondary)', marginTop: '10px' }}>
-                Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect immediately.
-              </p>
-            </div>
-
-            <div className="card">
-              <h3>What if I don't use all my credits?</h3>
-              <p style={{ color: 'var(--text-secondary)', marginTop: '10px' }}>
-                Credits expire at the end of each month. We recommend upgrading to a plan that matches your needs.
-              </p>
-            </div>
-
-            <div className="card">
-              <h3>Is there a refund policy?</h3>
-              <p style={{ color: 'var(--text-secondary)', marginTop: '10px' }}>
-                We offer a 30-day money-back guarantee. If you're not satisfied, contact our support team.
-              </p>
-            </div>
+        <div className="faq-grid">
+          <div className="card">
+            <h3>Do you offer a free trial?</h3>
+            <p className="text-muted">Yes! Start with our free plan which includes 10 credits and 5 generations per day.</p>
+          </div>
+          <div className="card">
+            <h3>Can I change my plan anytime?</h3>
+            <p className="text-muted">Absolutely. Upgrade or downgrade whenever you want, with immediate plan updates.</p>
+          </div>
+          <div className="card">
+            <h3>What happens to unused credits?</h3>
+            <p className="text-muted">Unused credits reset each month, so choose the plan that fits your usage.</p>
+          </div>
+          <div className="card">
+            <h3>Need a custom team option?</h3>
+            <p className="text-muted">Contact us for enterprise packages, API access, and multi-seat billing.</p>
           </div>
         </div>
       </div>

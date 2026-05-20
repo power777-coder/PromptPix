@@ -4,7 +4,7 @@ import { useAuthStore } from '../store/index';
 import { FiLogOut } from 'react-icons/fi';
 
 const Navbar = () => {
-  const { user, token, logout } = useAuthStore();
+  const { token, logout } = useAuthStore();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -13,54 +13,30 @@ const Navbar = () => {
   };
 
   return (
-    <nav
-      style={{
-        backgroundColor: 'var(--card-bg)',
-        borderBottom: '1px solid var(--border-color)',
-        padding: '16px 0',
-        position: 'sticky',
-        top: 0,
-        zIndex: 100
-      }}
-    >
-      <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Link to="/" style={{ fontSize: '24px', fontWeight: '700', textDecoration: 'none', cursor: 'pointer', color: 'white' }}>
+    <nav className="navbar">
+      <div className="container navbar-inner">
+        <Link to="/" className="brand">
           <span className="gradient-text">PromptPix</span>
         </Link>
 
-        <div style={{ display: 'flex', gap: '30px', alignItems: 'center' }}>
-          <Link to="/" style={{ textDecoration: 'none', color: 'white' }}>
-            Home
-          </Link>
-          <Link to="/pricing" style={{ textDecoration: 'none', color: 'white' }}>
-            Pricing
-          </Link>
+        <div className="nav-links">
+          <Link to="/">Home</Link>
+          <Link to="/pricing">Pricing</Link>
 
           {token ? (
             <>
-              <Link to="/dashboard" style={{ textDecoration: 'none', color: 'white' }}>
-                Dashboard
-              </Link>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                <span style={{ fontSize: '14px' }}>{user?.name}</span>
-                <Link to="/profile" style={{ textDecoration: 'none', color: 'white' }}>
-                  Profile
-                </Link>
-                <button
-                  onClick={handleLogout}
-                  className="btn btn-outline"
-                  style={{ padding: '8px 12px', display: 'flex', alignItems: 'center', gap: '8px' }}
-                >
-                  <FiLogOut /> Logout
-                </button>
-              </div>
+              <Link to="/dashboard">Dashboard</Link>
+              <Link to="/profile">Profile</Link>
+              <button onClick={handleLogout} className="btn btn-ghost">
+                <FiLogOut style={{ marginRight: '8px' }} /> Logout
+              </button>
             </>
           ) : (
             <>
-              <Link to="/login" className="btn btn-outline" style={{ textDecoration: 'none' }}>
+              <Link to="/login" className="btn btn-outline nav-button">
                 Login
               </Link>
-              <Link to="/register" className="btn btn-primary" style={{ textDecoration: 'none' }}>
+              <Link to="/register" className="btn btn-primary nav-button">
                 Sign Up
               </Link>
             </>

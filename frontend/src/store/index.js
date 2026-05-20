@@ -1,13 +1,37 @@
 import create from 'zustand';
 import { authAPI, generationAPI, userAPI } from '../api/client';
 
+const storedToken = localStorage.getItem('token') || sessionStorage.getItem('token') || null;
+const storedUser = JSON.parse(localStorage.getItem('user') || sessionStorage.getItem('user') || 'null');
+
+const persistAuth = (token, user, remember) => {
+  if (remember) {
+    localStorage.setItem('token', token);
+    localStorage.setItem('user', JSON.stringify(user));
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('user');
+  } else {
+    sessionStorage.setItem('token', token);
+    sessionStorage.setItem('user', JSON.stringify(user));
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+  }
+};
+
+const clearAuthStorage = () => {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  sessionStorage.removeItem('token');
+  sessionStorage.removeItem('user');
+};
+
 export const useAuthStore = create((set) => ({
-  user: null,
-  token: localStorage.getItem('token') || null,
+  user: storedUser,
+  token: storedToken,
   isLoading: false,
   error: null,
 
-  register: async (name, email, password, confirmPassword) => {
+  register: async (name, email, password, confirmPassword, remember = true) => {
     set({ isLoading: true, error: null });
     try {
       const response = await authAPI.register({
@@ -16,12 +40,13 @@ export const useAuthStore = create((set) => ({
         password,
         confirmPassword
       });
-      localStorage.setItem('token', response.data.token);
+      const { token, user } = response.data;
       set({
-        user: response.data.user,
-        token: response.data.token,
+        user,
+        token,
         isLoading: false
       });
+      persistAuth(token, user, remember);
       return response.data;
     } catch (error) {
       set({
@@ -32,16 +57,17 @@ export const useAuthStore = create((set) => ({
     }
   },
 
-  login: async (email, password) => {
+  login: async (email, password, remember = true) => {
     set({ isLoading: true, error: null });
     try {
       const response = await authAPI.login({ email, password });
-      localStorage.setItem('token', response.data.token);
+      const { token, user } = response.data;
       set({
-        user: response.data.user,
-        token: response.data.token,
+        user,
+        token,
         isLoading: false
       });
+      persistAuth(token, user, remember);
       return response.data;
     } catch (error) {
       set({
@@ -53,7 +79,7 @@ export const useAuthStore = create((set) => ({
   },
 
   logout: () => {
-    localStorage.removeItem('token');
+    clearAuthStorage();
     set({ user: null, token: null });
   },
 
@@ -72,9 +98,17 @@ export const useAuthStore = create((set) => ({
     try {
       const response = await authAPI.verify();
       set({ user: response.data.user });
+      const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+      if (token) {
+        const remember = Boolean(localStorage.getItem('token'));
+        persistAuth(token, response.data.user, remember);
+      }
       return response.data.user;
     } catch (error) {
       localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('user');
       set({ user: null, token: null });
       throw error;
     }

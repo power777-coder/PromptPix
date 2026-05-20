@@ -1,70 +1,107 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiZap, FiImage, FiShield } from 'react-icons/fi';
+import { FiZap, FiImage, FiShield, FiStar } from 'react-icons/fi';
 
 const Home = () => {
+  const examples = [
+    'Cyberpunk city at sunset',
+    'Minimalist nature poster',
+    'Fantasy portrait of a robot',
+    'Abstract neon landscape'
+  ];
+
   return (
-    <div style={{ minHeight: 'calc(100vh - 80px)' }}>
-      {/* Hero Section */}
-      <section
-        style={{
-          padding: '100px 20px',
-          textAlign: 'center',
-          background: 'linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(236,72,153,0.1) 100%)'
-        }}
-      >
-        <div className="container">
-          <h1 style={{ fontSize: '56px', marginBottom: '20px', fontWeight: '800' }}>
-            Create <span className="gradient-text">Stunning Graphics</span> with AI
-          </h1>
-          <p style={{ fontSize: '20px', color: 'var(--text-secondary)', marginBottom: '30px', maxWidth: '600px', margin: '0 auto 30px' }}>
-            Transform your creative ideas into beautiful graphics using advanced AI. No design skills required.
-          </p>
-          <Link to="/register" className="btn btn-primary" style={{ padding: '15px 40px', fontSize: '18px' }}>
-            Get Started Free <FiArrowRight />
-          </Link>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section style={{ padding: '80px 20px' }}>
-        <div className="container">
-          <h2 style={{ fontSize: '40px', textAlign: 'center', marginBottom: '60px' }}>
-            Why Choose <span className="gradient-text">PromptPix</span>
-          </h2>
-
-          <div className="grid grid-3">
-            <div className="card" style={{ textAlign: 'center' }}>
-              <FiZap size={40} style={{ margin: '0 auto 20px', color: 'var(--primary-color)' }} />
-              <h3>Lightning Fast</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>Generate high-quality images in seconds using state-of-the-art AI models</p>
+    <div>
+      <section className="hero-section">
+        <div className="container hero-content">
+          <div>
+            <p className="eyebrow">AI Visuals for Every Creator</p>
+            <h1>Create stunning marketing visuals, social posts, and concept art in seconds.</h1>
+            <p className="hero-copy">
+              PromptPix combines smart prompt guidance, fast image generation, and clean project management in one modern app.
+            </p>
+            <div className="hero-actions">
+              <Link to="/register" className="btn btn-primary hero-btn">
+                Start for Free
+              </Link>
+              <Link to="/pricing" className="btn btn-outline hero-btn">
+                Explore Plans
+              </Link>
             </div>
+          </div>
 
-            <div className="card" style={{ textAlign: 'center' }}>
-              <FiImage size={40} style={{ margin: '0 auto 20px', color: 'var(--secondary-color)' }} />
-              <h3>Multiple Styles</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>Choose from various art styles, resolutions, and customization options</p>
-            </div>
-
-            <div className="card" style={{ textAlign: 'center' }}>
-              <FiShield size={40} style={{ margin: '0 auto 20px', color: 'var(--success-color)' }} />
-              <h3>Your Privacy Matters</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>All your creations are private and secure. Full ownership of your graphics</p>
+          <div className="hero-card">
+            <div className="hero-pill">Top rated AI image studio</div>
+            <div className="hero-card-preview">
+              <div className="hero-card-text">Generate images from prompts, preview instantly, and download with one click.</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section style={{ padding: '80px 20px', textAlign: 'center', background: 'var(--card-bg)', marginTop: '40px' }}>
+      <section className="section-block">
         <div className="container">
-          <h2 style={{ fontSize: '40px', marginBottom: '20px' }}>Ready to Create?</h2>
-          <p style={{ fontSize: '18px', color: 'var(--text-secondary)', marginBottom: '30px' }}>
-            Join thousands of creators using PromptPix to bring their ideas to life
-          </p>
-          <Link to="/register" className="btn btn-primary" style={{ padding: '15px 40px', fontSize: '18px' }}>
-            Start Creating Now
-          </Link>
+          <div className="section-heading">
+            <h2>Built for creators who want fast, beautiful results.</h2>
+            <p className="text-muted">
+              Use PromptPix for social content, ads, blog artwork, presentations, and client stories.
+            </p>
+          </div>
+
+          <div className="grid grid-3">
+            <div className="card feature-card">
+              <FiZap size={32} className="feature-icon" />
+              <h3>Fast image generation</h3>
+              <p className="text-muted">Create polished imagery in seconds with intelligent defaults and powerful models.</p>
+            </div>
+            <div className="card feature-card">
+              <FiImage size={32} className="feature-icon" />
+              <h3>Flexible styles</h3>
+              <p className="text-muted">Choose from realistic, artistic, cartoon, abstract, and more creative directions.</p>
+            </div>
+            <div className="card feature-card">
+              <FiShield size={32} className="feature-icon" />
+              <h3>Safe & secure</h3>
+              <p className="text-muted">Your generated artwork is private and available only in your dashboard.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-block section-alt">
+        <div className="container grid grid-2">
+          <div>
+            <h2>How it works</h2>
+            <div className="card process-card">
+              <div>
+                <strong>1.</strong> Enter a text prompt.
+              </div>
+              <div className="text-muted">Describe the scene, style, and color palette you want.</div>
+            </div>
+            <div className="card process-card">
+              <div>
+                <strong>2.</strong> Fine-tune settings.
+              </div>
+              <div className="text-muted">Pick a model, resolution, and artistic style.</div>
+            </div>
+            <div className="card process-card">
+              <div>
+                <strong>3.</strong> Download or reuse.
+              </div>
+              <div className="text-muted">Save your favorite designs and generate more variations.</div>
+            </div>
+          </div>
+
+          <div>
+            <h2>Inspiration prompts</h2>
+            <div className="prompt-grid">
+              {examples.map((text) => (
+                <div key={text} className="prompt-chip">
+                  <FiStar /> {text}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </div>

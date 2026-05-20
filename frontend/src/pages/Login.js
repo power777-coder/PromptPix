@@ -8,6 +8,7 @@ const Login = () => {
     email: '',
     password: ''
   });
+  const [rememberMe, setRememberMe] = useState(true);
   const { login, isLoading } = useAuthStore();
   const navigate = useNavigate();
 
@@ -27,7 +28,7 @@ const Login = () => {
     }
 
     try {
-      await login(formData.email, formData.password);
+      await login(formData.email, formData.password, rememberMe);
       toast.success('Login successful!');
       navigate('/dashboard');
     } catch (error) {
@@ -72,6 +73,16 @@ const Login = () => {
               color: 'var(--text-primary)'
             }}
           />
+
+          <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-secondary)', fontSize: '14px' }}>
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+              style={{ width: '16px', height: '16px' }}
+            />
+            Remember me
+          </label>
 
           <button
             type="submit"
